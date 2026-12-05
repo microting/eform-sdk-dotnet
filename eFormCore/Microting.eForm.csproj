@@ -160,6 +160,7 @@
         <Compile Include="Infrastructure\Models\reply\Response.cs" />
         <Compile Include="Installers\RebusHandlerInstaller.cs" />
         <Compile Include="Installers\RebusInstaller.cs" />
+        <Compile Include="Installers\RebusQueueNames.cs" />
         <Compile Include="Log.cs" />
         <Compile Include="Messages\AnswerCompleted.cs" />
         <Compile Include="Messages\EformDeleteFromServer.cs" />
