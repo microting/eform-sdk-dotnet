@@ -28,6 +28,7 @@ using Castle.MicroKernel.SubSystems.Configuration;
 using Castle.Windsor;
 using Rebus.Config;
 using Rebus.Logging;
+using Rebus.Retry.Simple;
 
 namespace Microting.eForm.Installers;
 
@@ -57,12 +58,15 @@ public class RebusInstaller : IWindsorInstaller
         Configure.With(new CastleWindsorContainerAdapter(container))
             .Logging(l => l.ColoredConsole(LogLevel.Info))
             .Transport(t => t.UseRabbitMq($"amqp://{_rabbitMqUser}:{_rabbitMqPassword}@{_rabbitMqHost}",
-                $"{_customerNo}-eformsdk-input"))
-            .Options(o =>
-            {
-                o.SetMaxParallelism(_maxParallelism);
-                o.SetNumberOfWorkers(_numberOfWorkers);
-            })
+                RebusQueueNames.InputQueue(_customerNo)))
+            .Options(o => ConfigureOptions(o, _customerNo, _maxParallelism, _numberOfWorkers))
             .Start();
+    }
+
+    public static void ConfigureOptions(OptionsConfigurer o, string customerNo, int maxParallelism, int numberOfWorkers)
+    {
+        o.RetryStrategy(errorQueueName: RebusQueueNames.ErrorQueue(customerNo));
+        o.SetMaxParallelism(maxParallelism);
+        o.SetNumberOfWorkers(numberOfWorkers);
     }
 }
