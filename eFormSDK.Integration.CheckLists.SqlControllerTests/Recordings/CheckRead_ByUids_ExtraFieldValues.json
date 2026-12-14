@@ -1,0 +1,225 @@
+{
+  "$type": "ReplyElement",
+  "Custom": "custom",
+  "DoneAt": "2020-01-02T03:04:05",
+  "DoneById": "Worker",
+  "UnitId": "Unit",
+  "SiteMicrotingUuid": 88,
+  "JasperExportEnabled": false,
+  "DocxExportEnabled": false,
+  "Id": "Template",
+  "OriginalId": null,
+  "Label": "Template",
+  "DisplayOrder": 0,
+  "CheckListFolderName": null,
+  "Repeated": 1,
+  "MicrotingUId": 111,
+  "Color": null,
+  "CaseType": "caseType",
+  "StartDate": "0001-01-01T00:00:00",
+  "StartDateString": "0001-01-01 00:00:00",
+  "EndDate": "0001-01-01T00:00:00",
+  "EndDateString": "0001-01-01 00:00:00",
+  "Language": null,
+  "MultiApproval": false,
+  "FastNavigation": false,
+  "DownloadEntities": false,
+  "ManualSync": false,
+  "EnableQuickSync": false,
+  "ElementList": [
+    {
+      "$type": "CheckListValue",
+      "DataItemGroupList": [],
+      "DataItemList": [
+        {
+          "$type": "Field",
+          "FieldValues": [
+            {
+              "$type": "FieldValue",
+              "FieldId": "Text",
+              "FieldType": "Text",
+              "DateOfDoing": "2020-01-02T03:04:05",
+              "Value": "hello",
+              "MicrotingUuid": null,
+              "ValueReadable": "hello",
+              "Latitude": null,
+              "Longitude": null,
+              "Altitude": null,
+              "Heading": null,
+              "Accuracy": null,
+              "Date": "2020-01-02T03:04:05",
+              "UploadedData": null,
+              "UploadedDataObj": null,
+              "KeyValuePairList": null,
+              "Id": "FieldValue of Text",
+              "Mandatory": false,
+              "ReadOnly": false,
+              "Label": "Text",
+              "Description": {
+                "$type": "CDataValue",
+                "InderValue": "Text description",
+                "CDataWrapper": [
+                  {
+                    "#cdata-section": "Text description"
+                  }
+                ]
+              },
+              "Color": "ffffff",
+              "DisplayOrder": 1,
+              "Dummy": false,
+              "OriginalId": null
+            }
+          ],
+          "FieldType": "Text",
+          "FieldValue": "",
+          "EntityGroupId": null,
+          "KeyValuePairList": null,
+          "Id": "Text",
+          "Mandatory": false,
+          "ReadOnly": false,
+          "Label": "Text",
+          "Description": {
+            "$type": "CDataValue",
+            "InderValue": "Text description",
+            "CDataWrapper": [
+              {
+                "#cdata-section": "Text description"
+              }
+            ]
+          },
+          "Color": "ffffff",
+          "DisplayOrder": 0,
+          "Dummy": false,
+          "OriginalId": null
+        }
+      ],
+      "ExtraPictures": [
+        {
+          "$type": "FieldValue",
+          "FieldId": 0,
+          "FieldType": null,
+          "DateOfDoing": "2020-01-02T03:04:05",
+          "Value": "",
+          "MicrotingUuid": null,
+          "ValueReadable": null,
+          "Latitude": "55.1",
+          "Longitude": "10.2",
+          "Altitude": "5",
+          "Heading": "90",
+          "Accuracy": "3",
+          "Date": null,
+          "UploadedData": null,
+          "UploadedDataObj": {
+            "$type": "UploadedData",
+            "Id": "Upload of picture",
+            "Checksum": "checksum-picture.jpg",
+            "Extension": ".jpg",
+            "CurrentFile": "picture.jpg",
+            "UploaderId": 7,
+            "UploaderType": "app",
+            "FileLocation": "/data/picture.jpg",
+            "FileName": "picture.jpg"
+          },
+          "KeyValuePairList": null,
+          "Id": 0,
+          "Mandatory": false,
+          "ReadOnly": false,
+          "Label": null,
+          "Description": null,
+          "Color": null,
+          "DisplayOrder": 0,
+          "Dummy": false,
+          "OriginalId": null
+        }
+      ],
+      "ExtraRecordings": [
+        {
+          "$type": "FieldValue",
+          "FieldId": 0,
+          "FieldType": null,
+          "DateOfDoing": "2020-01-02T03:04:05",
+          "Value": "",
+          "MicrotingUuid": null,
+          "ValueReadable": null,
+          "Latitude": "55.1",
+          "Longitude": "10.2",
+          "Altitude": "5",
+          "Heading": "90",
+          "Accuracy": "3",
+          "Date": null,
+          "UploadedData": null,
+          "UploadedDataObj": {
+            "$type": "UploadedData",
+            "Id": "Upload of audio",
+            "Checksum": "checksum-audio.mp3",
+            "Extension": ".mp3",
+            "CurrentFile": "audio.mp3",
+            "UploaderId": 7,
+            "UploaderType": "app",
+            "FileLocation": "/data/audio.mp3",
+            "FileName": "audio.mp3"
+          },
+          "KeyValuePairList": null,
+          "Id": 0,
+          "Mandatory": false,
+          "ReadOnly": false,
+          "Label": null,
+          "Description": null,
+          "Color": null,
+          "DisplayOrder": 0,
+          "Dummy": false,
+          "OriginalId": null
+        }
+      ],
+      "ExtraComments": [
+        {
+          "$type": "FieldValue",
+          "FieldId": 0,
+          "FieldType": null,
+          "DateOfDoing": "2020-01-02T03:04:05",
+          "Value": "A comment",
+          "MicrotingUuid": null,
+          "ValueReadable": null,
+          "Latitude": "55.1",
+          "Longitude": "10.2",
+          "Altitude": "5",
+          "Heading": "90",
+          "Accuracy": "3",
+          "Date": null,
+          "UploadedData": null,
+          "UploadedDataObj": null,
+          "KeyValuePairList": null,
+          "Id": 0,
+          "Mandatory": false,
+          "ReadOnly": false,
+          "Label": null,
+          "Description": null,
+          "Color": null,
+          "DisplayOrder": 0,
+          "Dummy": false,
+          "OriginalId": null
+        }
+      ],
+      "Status": "not_checked",
+      "Id": "Page1",
+      "Label": "Page1",
+      "DisplayOrder": 1,
+      "Description": {
+        "$type": "CDataValue",
+        "InderValue": "Page1 description",
+        "CDataWrapper": [
+          {
+            "#cdata-section": "Page1 description"
+          }
+        ]
+      },
+      "ApprovalEnabled": false,
+      "ReviewEnabled": false,
+      "DoneButtonEnabled": false,
+      "ExtraFieldsEnabled": false,
+      "PinkBarText": null,
+      "QuickSyncEnabled": false,
+      "OriginalId": null
+    }
+  ]
+}

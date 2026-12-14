@@ -1,0 +1,509 @@
+{
+  "$type": "ReplyElement",
+  "Custom": "custom",
+  "DoneAt": "2020-01-02T03:04:05",
+  "DoneById": "Worker",
+  "UnitId": "Unit",
+  "SiteMicrotingUuid": 88,
+  "JasperExportEnabled": false,
+  "DocxExportEnabled": false,
+  "Id": "Template",
+  "OriginalId": null,
+  "Label": "Template",
+  "DisplayOrder": 0,
+  "CheckListFolderName": null,
+  "Repeated": 1,
+  "MicrotingUId": 111,
+  "Color": null,
+  "CaseType": "caseType",
+  "StartDate": "0001-01-01T00:00:00",
+  "StartDateString": "0001-01-01 00:00:00",
+  "EndDate": "0001-01-01T00:00:00",
+  "EndDateString": "0001-01-01 00:00:00",
+  "Language": null,
+  "MultiApproval": false,
+  "FastNavigation": false,
+  "DownloadEntities": false,
+  "ManualSync": false,
+  "EnableQuickSync": false,
+  "ElementList": [
+    {
+      "$type": "CheckListValue",
+      "DataItemGroupList": [],
+      "DataItemList": [
+        {
+          "$type": "Field",
+          "FieldValues": [
+            {
+              "$type": "FieldValue",
+              "FieldId": "Text",
+              "FieldType": "Text",
+              "DateOfDoing": "2020-01-02T03:04:05",
+              "Value": "hello",
+              "MicrotingUuid": null,
+              "ValueReadable": "hello",
+              "Latitude": null,
+              "Longitude": null,
+              "Altitude": null,
+              "Heading": null,
+              "Accuracy": null,
+              "Date": "2020-01-02T03:04:05",
+              "UploadedData": null,
+              "UploadedDataObj": null,
+              "KeyValuePairList": null,
+              "Id": "FieldValue of Text",
+              "Mandatory": true,
+              "ReadOnly": false,
+              "Label": "Text",
+              "Description": {
+                "$type": "CDataValue",
+                "InderValue": "Text description",
+                "CDataWrapper": [
+                  {
+                    "#cdata-section": "Text description"
+                  }
+                ]
+              },
+              "Color": "e2f4fb",
+              "DisplayOrder": 1,
+              "Dummy": false,
+              "OriginalId": null
+            }
+          ],
+          "FieldType": "Text",
+          "FieldValue": "default text",
+          "EntityGroupId": null,
+          "KeyValuePairList": null,
+          "Id": "Text",
+          "Mandatory": true,
+          "ReadOnly": false,
+          "Label": "Text",
+          "Description": {
+            "$type": "CDataValue",
+            "InderValue": "Text description",
+            "CDataWrapper": [
+              {
+                "#cdata-section": "Text description"
+              }
+            ]
+          },
+          "Color": "e2f4fb",
+          "DisplayOrder": 0,
+          "Dummy": false,
+          "OriginalId": null
+        },
+        {
+          "$type": "Field",
+          "FieldValues": [
+            {
+              "$type": "FieldValue",
+              "FieldId": "Number",
+              "FieldType": "Number",
+              "DateOfDoing": "2020-01-02T03:04:05",
+              "Value": "12.5",
+              "MicrotingUuid": null,
+              "ValueReadable": "12.5",
+              "Latitude": null,
+              "Longitude": null,
+              "Altitude": null,
+              "Heading": null,
+              "Accuracy": null,
+              "Date": "2020-01-02T03:04:05",
+              "UploadedData": null,
+              "UploadedDataObj": null,
+              "KeyValuePairList": null,
+              "Id": "FieldValue of Number",
+              "Mandatory": false,
+              "ReadOnly": false,
+              "Label": "Number",
+              "Description": {
+                "$type": "CDataValue",
+                "InderValue": "Number description",
+                "CDataWrapper": [
+                  {
+                    "#cdata-section": "Number description"
+                  }
+                ]
+              },
+              "Color": "ffffff",
+              "DisplayOrder": 2,
+              "Dummy": false,
+              "OriginalId": null
+            }
+          ],
+          "FieldType": "Number",
+          "FieldValue": "",
+          "EntityGroupId": null,
+          "KeyValuePairList": null,
+          "Id": "Number",
+          "Mandatory": false,
+          "ReadOnly": false,
+          "Label": "Number",
+          "Description": {
+            "$type": "CDataValue",
+            "InderValue": "Number description",
+            "CDataWrapper": [
+              {
+                "#cdata-section": "Number description"
+              }
+            ]
+          },
+          "Color": "ffffff",
+          "DisplayOrder": 0,
+          "Dummy": false,
+          "OriginalId": null
+        },
+        {
+          "$type": "FieldContainer",
+          "FieldType": "FieldContainer",
+          "Value": "",
+          "DataItemList": [
+            {
+              "$type": "Field",
+              "FieldValues": [
+                {
+                  "$type": "FieldValue",
+                  "FieldId": "ChildText",
+                  "FieldType": "Text",
+                  "DateOfDoing": "2020-01-02T03:04:05",
+                  "Value": null,
+                  "MicrotingUuid": null,
+                  "ValueReadable": null,
+                  "Latitude": null,
+                  "Longitude": null,
+                  "Altitude": null,
+                  "Heading": null,
+                  "Accuracy": null,
+                  "Date": null,
+                  "UploadedData": null,
+                  "UploadedDataObj": null,
+                  "KeyValuePairList": null,
+                  "Id": "FieldValue of ChildText",
+                  "Mandatory": false,
+                  "ReadOnly": false,
+                  "Label": "ChildText",
+                  "Description": {
+                    "$type": "CDataValue",
+                    "InderValue": "ChildText description",
+                    "CDataWrapper": [
+                      {
+                        "#cdata-section": "ChildText description"
+                      }
+                    ]
+                  },
+                  "Color": "ffffff",
+                  "DisplayOrder": 1,
+                  "Dummy": false,
+                  "OriginalId": null
+                }
+              ],
+              "FieldType": "Text",
+              "FieldValue": "",
+              "EntityGroupId": null,
+              "KeyValuePairList": null,
+              "Id": "ChildText",
+              "Mandatory": false,
+              "ReadOnly": false,
+              "Label": "ChildText",
+              "Description": {
+                "$type": "CDataValue",
+                "InderValue": "ChildText description",
+                "CDataWrapper": [
+                  {
+                    "#cdata-section": "ChildText description"
+                  }
+                ]
+              },
+              "Color": "ffffff",
+              "DisplayOrder": 0,
+              "Dummy": false,
+              "OriginalId": null
+            },
+            {
+              "$type": "Field",
+              "FieldValues": [
+                {
+                  "$type": "FieldValue",
+                  "FieldId": "ChildNumber",
+                  "FieldType": "Number",
+                  "DateOfDoing": "2020-01-02T03:04:05",
+                  "Value": "3",
+                  "MicrotingUuid": null,
+                  "ValueReadable": "3",
+                  "Latitude": null,
+                  "Longitude": null,
+                  "Altitude": null,
+                  "Heading": null,
+                  "Accuracy": null,
+                  "Date": "2020-01-02T03:04:05",
+                  "UploadedData": null,
+                  "UploadedDataObj": null,
+                  "KeyValuePairList": null,
+                  "Id": "FieldValue of ChildNumber",
+                  "Mandatory": false,
+                  "ReadOnly": false,
+                  "Label": "ChildNumber",
+                  "Description": {
+                    "$type": "CDataValue",
+                    "InderValue": "ChildNumber description",
+                    "CDataWrapper": [
+                      {
+                        "#cdata-section": "ChildNumber description"
+                      }
+                    ]
+                  },
+                  "Color": "ffffff",
+                  "DisplayOrder": 2,
+                  "Dummy": false,
+                  "OriginalId": null
+                }
+              ],
+              "FieldType": "Number",
+              "FieldValue": "",
+              "EntityGroupId": null,
+              "KeyValuePairList": null,
+              "Id": "ChildNumber",
+              "Mandatory": false,
+              "ReadOnly": false,
+              "Label": "ChildNumber",
+              "Description": {
+                "$type": "CDataValue",
+                "InderValue": "ChildNumber description",
+                "CDataWrapper": [
+                  {
+                    "#cdata-section": "ChildNumber description"
+                  }
+                ]
+              },
+              "Color": "ffffff",
+              "DisplayOrder": 0,
+              "Dummy": false,
+              "OriginalId": null
+            }
+          ],
+          "Id": "Group",
+          "Mandatory": false,
+          "ReadOnly": false,
+          "Label": "Group",
+          "Description": {
+            "$type": "CDataValue",
+            "InderValue": "Group description",
+            "CDataWrapper": [
+              {
+                "#cdata-section": "Group description"
+              }
+            ]
+          },
+          "Color": "f0f8db",
+          "DisplayOrder": 3,
+          "Dummy": false,
+          "OriginalId": null
+        }
+      ],
+      "ExtraPictures": [],
+      "ExtraRecordings": [],
+      "ExtraComments": [],
+      "Status": "completed",
+      "Id": "Page1",
+      "Label": "Page1",
+      "DisplayOrder": 1,
+      "Description": {
+        "$type": "CDataValue",
+        "InderValue": "Page1 description",
+        "CDataWrapper": [
+          {
+            "#cdata-section": "Page1 description"
+          }
+        ]
+      },
+      "ApprovalEnabled": false,
+      "ReviewEnabled": false,
+      "DoneButtonEnabled": false,
+      "ExtraFieldsEnabled": false,
+      "PinkBarText": null,
+      "QuickSyncEnabled": false,
+      "OriginalId": null
+    },
+    {
+      "$type": "CheckListValue",
+      "DataItemGroupList": [],
+      "DataItemList": [
+        {
+          "$type": "Field",
+          "FieldValues": [
+            {
+              "$type": "FieldValue",
+              "FieldId": "Checkbox",
+              "FieldType": "CheckBox",
+              "DateOfDoing": "2020-01-02T03:04:05",
+              "Value": "checked",
+              "MicrotingUuid": null,
+              "ValueReadable": "true",
+              "Latitude": null,
+              "Longitude": null,
+              "Altitude": null,
+              "Heading": null,
+              "Accuracy": null,
+              "Date": "2020-01-02T03:04:05",
+              "UploadedData": null,
+              "UploadedDataObj": null,
+              "KeyValuePairList": null,
+              "Id": "FieldValue of Checkbox",
+              "Mandatory": false,
+              "ReadOnly": false,
+              "Label": "Checkbox",
+              "Description": {
+                "$type": "CDataValue",
+                "InderValue": "Checkbox description",
+                "CDataWrapper": [
+                  {
+                    "#cdata-section": "Checkbox description"
+                  }
+                ]
+              },
+              "Color": "ffffff",
+              "DisplayOrder": 1,
+              "Dummy": false,
+              "OriginalId": null
+            }
+          ],
+          "FieldType": "CheckBox",
+          "FieldValue": "false",
+          "EntityGroupId": null,
+          "KeyValuePairList": null,
+          "Id": "Checkbox",
+          "Mandatory": false,
+          "ReadOnly": false,
+          "Label": "Checkbox",
+          "Description": {
+            "$type": "CDataValue",
+            "InderValue": "Checkbox description",
+            "CDataWrapper": [
+              {
+                "#cdata-section": "Checkbox description"
+              }
+            ]
+          },
+          "Color": "ffffff",
+          "DisplayOrder": 0,
+          "Dummy": false,
+          "OriginalId": null
+        },
+        {
+          "$type": "Field",
+          "FieldValues": [
+            {
+              "$type": "FieldValue",
+              "FieldId": "Select",
+              "FieldType": "SingleSelect",
+              "DateOfDoing": "2020-01-02T03:04:05",
+              "Value": "2",
+              "MicrotingUuid": null,
+              "ValueReadable": "Option two",
+              "Latitude": null,
+              "Longitude": null,
+              "Altitude": null,
+              "Heading": null,
+              "Accuracy": null,
+              "Date": "2020-01-02T03:04:05",
+              "UploadedData": null,
+              "UploadedDataObj": null,
+              "KeyValuePairList": [
+                {
+                  "$type": "KeyValuePair",
+                  "Key": "1",
+                  "Value": "Option one",
+                  "Selected": false,
+                  "DisplayOrder": "1"
+                },
+                {
+                  "$type": "KeyValuePair",
+                  "Key": "2",
+                  "Value": "Option two",
+                  "Selected": false,
+                  "DisplayOrder": "2"
+                }
+              ],
+              "Id": "FieldValue of Select",
+              "Mandatory": false,
+              "ReadOnly": false,
+              "Label": "Select",
+              "Description": {
+                "$type": "CDataValue",
+                "InderValue": "Select description",
+                "CDataWrapper": [
+                  {
+                    "#cdata-section": "Select description"
+                  }
+                ]
+              },
+              "Color": "ffffff",
+              "DisplayOrder": 2,
+              "Dummy": false,
+              "OriginalId": null
+            }
+          ],
+          "FieldType": "SingleSelect",
+          "FieldValue": "",
+          "EntityGroupId": null,
+          "KeyValuePairList": [
+            {
+              "$type": "KeyValuePair",
+              "Key": "1",
+              "Value": "Option one",
+              "Selected": false,
+              "DisplayOrder": "1"
+            },
+            {
+              "$type": "KeyValuePair",
+              "Key": "2",
+              "Value": "Option two",
+              "Selected": false,
+              "DisplayOrder": "2"
+            }
+          ],
+          "Id": "Select",
+          "Mandatory": false,
+          "ReadOnly": false,
+          "Label": "Select",
+          "Description": {
+            "$type": "CDataValue",
+            "InderValue": "Select description",
+            "CDataWrapper": [
+              {
+                "#cdata-section": "Select description"
+              }
+            ]
+          },
+          "Color": "ffffff",
+          "DisplayOrder": 0,
+          "Dummy": false,
+          "OriginalId": null
+        }
+      ],
+      "ExtraPictures": [],
+      "ExtraRecordings": [],
+      "ExtraComments": [],
+      "Status": "not_checked",
+      "Id": "Page2",
+      "Label": "Page2",
+      "DisplayOrder": 2,
+      "Description": {
+        "$type": "CDataValue",
+        "InderValue": "Page2 description",
+        "CDataWrapper": [
+          {
+            "#cdata-section": "Page2 description"
+          }
+        ]
+      },
+      "ApprovalEnabled": false,
+      "ReviewEnabled": false,
+      "DoneButtonEnabled": false,
+      "ExtraFieldsEnabled": false,
+      "PinkBarText": null,
+      "QuickSyncEnabled": false,
+      "OriginalId": null
+    }
+  ]
+}
