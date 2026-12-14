@@ -41,13 +41,18 @@ namespace eFormSDK.Integration.CheckLists.SqlControllerTests;
 /// </summary>
 [Parallelizable(ParallelScope.Fixtures)]
 [TestFixture]
+[SetCulture("")]
 public class SqlControllerTestCheckReadRecorded : DbTestFixture
 {
     private SqlController sut;
     private Language language;
 
-    // Fixed instants, so nothing depends on the clock, weekday, time zone or locale of the machine.
+    // Fixed instants, so nothing depends on the clock, weekday or time zone of the machine. The language of the
+    // machine matters too: StartDateString/EndDateString use ':' in their format, which the current culture turns
+    // into its own time separator (da-DK gives "00.00.00"). [SetCulture("")] on the class pins the invariant
+    // culture, and the current culture flows through async code, so the reads see it as well.
     private static readonly DateTime FixedTime = new DateTime(2020, 1, 2, 3, 4, 5, DateTimeKind.Unspecified);
+    private static readonly DateTime OtherTime = new DateTime(2019, 6, 7, 8, 9, 10, DateTimeKind.Unspecified);
 
     public override async Task DoSetup()
     {
@@ -64,17 +69,10 @@ public class SqlControllerTestCheckReadRecorded : DbTestFixture
         language = DbContext.Languages.Single(x => x.LanguageCode == "da");
     }
 
-    // The base fixture's ClearDb does not know the ExtraFieldValue tables, so rows made by the extra-values tests
-    // would survive into the next test (where reused ids could make them match). NUnit runs this before the base TearDown.
-    [TearDown]
-    public async Task ClearExtraFieldValues()
-    {
-        await DbContext.Database.ExecuteSqlRawAsync(
-            "SET FOREIGN_KEY_CHECKS = 0;TRUNCATE `eformsdk-tests`.`ExtraFieldValues`;" +
-            "TRUNCATE `eformsdk-tests`.`ExtraFieldValueVersions`");
-    }
-
     // ---------------------------------------------------------------- whole form
+
+    // The by-uids and by-id recordings (here and for the extra values) are identical today but kept as separate
+    // files: each one proves its own overload, so a change that makes only one of them differ shows up in that one.
 
     [Test]
     public async Task CheckRead_ByUids_WholeForm_MatchesTheRecording()
@@ -134,6 +132,26 @@ public class SqlControllerTestCheckReadRecorded : DbTestFixture
         var result = await Read(aCase, byId);
 
         Assert.That(Outline(result), Is.EqualTo(new[] { "Page Page1", "  Field Text1 values=1", "Page EmptyPage" }));
+    }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task CheckRead_PageWhoseFieldsAreAllRemoved_IsReturnedEmpty(bool byId)
+    {
+        var b = new FormBuilder(DbContext, language);
+        var template = await b.Template("T");
+        var page1 = await b.Page(template, "Page1", 1);
+        var page2 = await b.Page(template, "AllRemoved", 2);
+        await b.Field(page1, Constants.FieldTypes.Text, "Text1", 1);
+        var removed = await b.Field(page2, Constants.FieldTypes.Text, "RemovedOnly", 1);
+        var aCase = await b.Case(template);
+        await b.Remove(removed);
+
+        var result = await Read(aCase, byId);
+
+        // NOTE: same result as a page that never had fields. No value row is made for the removed field either.
+        Assert.That(Outline(result), Is.EqualTo(new[] { "Page Page1", "  Field Text1 values=1", "Page AllRemoved" }));
+        Assert.That(await DbContext.FieldValues.CountAsync(x => x.FieldId == removed.Id), Is.EqualTo(0));
     }
 
     // ---------------------------------------------------------------- removed field
@@ -201,21 +219,25 @@ public class SqlControllerTestCheckReadRecorded : DbTestFixture
         var page1 = await b.Page(template, "Page1", 1);
         var text = await b.Field(page1, Constants.FieldTypes.Text, "Text1", 1);
         var aCase = await b.Case(template);
-        var row = await b.Answer(aCase, page1, text, "kept");
+        // The row has its own date, different from the case's, so "kept" can be told from "overwritten".
+        var row = await b.Answer(aCase, page1, text, "kept", OtherTime);
         await b.Remove(row);
 
         var result = await Read(aCase, byId);
 
-        // NOTE: a read does not create a second row, it flips the removed row back to created and keeps its value.
+        // NOTE: a read does not create a second row, it flips the removed row back to created and keeps its value
+        // and its own DoneAt (not the case's).
         var rows = await DbContext.FieldValues.AsNoTracking().Where(x => x.FieldId == text.Id).ToListAsync();
         Assert.That(rows, Has.Count.EqualTo(1));
         Assert.That(rows[0].Id, Is.EqualTo(row.Id));
         Assert.That(rows[0].WorkflowState, Is.EqualTo(Constants.WorkflowStates.Created));
         Assert.That(rows[0].Value, Is.EqualTo("kept"));
-        Assert.That(rows[0].DoneAt, Is.EqualTo(FixedTime));
+        Assert.That(rows[0].DoneAt, Is.EqualTo(OtherTime));
+        Assert.That(rows[0].Date, Is.EqualTo(OtherTime));
         var field = (Microting.eForm.Infrastructure.Models.Field)
             ((Microting.eForm.Infrastructure.Models.CheckListValue)result.ElementList.Single()).DataItemList.Single();
         Assert.That(field.FieldValues.Select(x => x.Value), Is.EqualTo(new[] { "kept" }));
+        Assert.That(field.FieldValues.Select(x => x.DateOfDoing), Is.EqualTo(new[] { OtherTime }));
     }
 
     // ---------------------------------------------------------------- group with only removed children
@@ -381,9 +403,10 @@ public class SqlControllerTestCheckReadRecorded : DbTestFixture
 
     private async Task<FormBuilder> BuildWholeForm()
     {
-        // SUSPECT: every Field (and FieldContainer) in the recording has "DisplayOrder": 0 although the fields are
-        // created with DisplayIndex 1, 2, 3. DbFieldToField never sets it; only the FieldValue rows carry the
-        // field's DisplayIndex. The order of the items is right, the number on them is not.
+        // SUSPECT: every Field in the recording has "DisplayOrder": 0 although the fields are created with
+        // DisplayIndex 1, 2, 3. DbFieldToField never sets it; only the FieldValue rows carry the field's DisplayIndex.
+        // The FieldContainer (the group) is different: it is built in SubChecks with the real DisplayIndex, so it
+        // has 3. The order of the items is right, the number on the plain fields is not.
         var b = new FormBuilder(DbContext, language);
         var template = await b.Template("Template");
         var page1 = await b.Page(template, "Page1", 1);
@@ -640,12 +663,13 @@ public class SqlControllerTestCheckReadRecorded : DbTestFixture
             return aCase;
         }
 
-        public async Task<FieldValue> Answer(Case aCase, CheckList page, Field field, string value)
+        public async Task<FieldValue> Answer(Case aCase, CheckList page, Field field, string value,
+            DateTime? doneAt = null)
         {
             var row = new FieldValue
             {
-                CaseId = aCase.Id, CheckListId = page.Id, FieldId = field.Id, Value = value, DoneAt = FixedTime,
-                Date = FixedTime, WorkerId = aCase.WorkerId
+                CaseId = aCase.Id, CheckListId = page.Id, FieldId = field.Id, Value = value,
+                DoneAt = doneAt ?? FixedTime, Date = doneAt ?? FixedTime, WorkerId = aCase.WorkerId
             };
             await row.Create(_db);
             return row;
