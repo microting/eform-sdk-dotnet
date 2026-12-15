@@ -93,4 +93,8 @@ public class FieldVersion : BaseEntity
     public int? EntityGroupId { get; set; }
 
     public string OriginalId { get; set; }
+
+    public Microting.eForm.Infrastructure.Constants.FieldFrequencyUnit? FrequencyUnit { get; set; }
+
+    public int? FrequencyEvery { get; set; }
 }

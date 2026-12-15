@@ -1926,6 +1926,30 @@ public class Core : CoreBase
         return false;
     }
 
+    /// <summary>
+    /// Makes the set of fields left out of the case exactly the given one. The children of a left-out group are
+    /// left out too.
+    /// </summary>
+    public async Task CaseExcludeFields(int caseId, IReadOnlyCollection<int> fieldIds)
+    {
+        string methodName = "Core.CaseExcludeFields";
+        if (!Running()) throw new Exception("Core is not running");
+        Log.LogInfo(methodName, "called");
+        Log.LogVariable(methodName, nameof(caseId), caseId);
+        await _sqlController.CaseExcludeFields(caseId, fieldIds).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// The left-out field ids per case. Only cases with left-out fields are in the result.
+    /// </summary>
+    public async Task<Dictionary<int, HashSet<int>>> CaseExcludedFieldsRead(IReadOnlyCollection<int> caseIds)
+    {
+        string methodName = "Core.CaseExcludedFieldsRead";
+        if (!Running()) throw new Exception("Core is not running");
+        Log.LogInfo(methodName, "called");
+        return await _sqlController.CaseExcludedFieldsRead(caseIds).ConfigureAwait(false);
+    }
+
     public async Task<bool> CaseDeleteResult(int caseId)
     {
         string methodName = "Core.CaseDeleteResult";

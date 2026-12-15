@@ -1539,10 +1539,12 @@ public class SqlController : LogWriter
             if (site.MicrotingUid != null) replyElement.SiteMicrotingUuid = (int)site.MicrotingUid;
 
             CheckList checkList = await db.CheckLists.FirstAsync(x => x.Id == aCase.CheckListId);
+            HashSet<int> excludedFieldIds = await ExcludedFieldIdsRead(db, aCase.Id);
             foreach (CheckList subCheckList in await db.CheckLists.Where(x =>
                          x.ParentId == checkList.Id).OrderBy(x => x.DisplayIndex).ToListAsync())
             {
-                replyElement.ElementList.Add(await SubChecks(db, subCheckList.Id, aCase, language));
+                Element subElement = await SubChecks(db, subCheckList.Id, aCase, language, excludedFieldIds);
+                if (subElement != null) replyElement.ElementList.Add(subElement);
             }
 
             return replyElement;
@@ -1608,12 +1610,14 @@ public class SqlController : LogWriter
             }
 
             //CheckList checkList = await db.CheckLists.AsNoTracking().FirstAsync(x => x.Id == aCase.CheckListId);
+            HashSet<int> excludedFieldIds = await ExcludedFieldIdsRead(db, aCase.Id);
             foreach (CheckList subCheckList in await db.CheckLists.AsNoTracking()
                          .Where(x => x.WorkflowState != Constants.Constants.WorkflowStates.Removed)
                          .Where(x => x.ParentId == mainCheckList.Id).OrderBy(x => x.DisplayIndex)
                          .ToListAsync())
             {
-                replyElement.ElementList.Add(await SubChecks(db, subCheckList.Id, aCase, language));
+                Element subElement = await SubChecks(db, subCheckList.Id, aCase, language, excludedFieldIds);
+                if (subElement != null) replyElement.ElementList.Add(subElement);
             }
 
             return replyElement;
@@ -1624,8 +1628,95 @@ public class SqlController : LogWriter
         }
     }
 
+    /// <summary>
+    /// The ids of the fields left out of the given case. Empty when nothing is left out.
+    /// </summary>
+    private static async Task<HashSet<int>> ExcludedFieldIdsRead(MicrotingDbContext db, int caseId)
+    {
+        List<int> ids = await db.CaseExcludedFields.AsNoTracking()
+            .Where(x => x.CaseId == caseId
+                        && x.WorkflowState != Constants.Constants.WorkflowStates.Removed)
+            .Select(x => x.FieldId)
+            .ToListAsync();
+        return ids.ToHashSet();
+    }
+
+    /// <summary>
+    /// Makes the set of fields left out of the case exactly the given one. The children of a left-out group are
+    /// left out too. A removed row is revived instead of a duplicate being inserted.
+    /// </summary>
+    public async Task CaseExcludeFields(int caseId, IReadOnlyCollection<int> fieldIds)
+    {
+        string methodName = "SqlController.CaseExcludeFields";
+        try
+        {
+            await using var db = GetContext();
+            HashSet<int> wanted = new HashSet<int>(fieldIds ?? new List<int>());
+            if (wanted.Count > 0)
+            {
+                List<int> children = await db.Fields.AsNoTracking()
+                    .Where(x => x.ParentFieldId != null && wanted.Contains((int)x.ParentFieldId))
+                    .Select(x => x.Id)
+                    .ToListAsync();
+                wanted.UnionWith(children);
+            }
+
+            List<CaseExcludedField> existing = await db.CaseExcludedFields.Where(x => x.CaseId == caseId).ToListAsync();
+            foreach (CaseExcludedField row in existing)
+            {
+                bool isRemoved = row.WorkflowState == Constants.Constants.WorkflowStates.Removed;
+                if (wanted.Remove(row.FieldId))
+                {
+                    if (isRemoved)
+                    {
+                        row.WorkflowState = Constants.Constants.WorkflowStates.Created;
+                        await row.Update(db);
+                    }
+                }
+                else if (!isRemoved)
+                {
+                    await row.Delete(db);
+                }
+            }
+
+            foreach (int fieldId in wanted)
+            {
+                await new CaseExcludedField { CaseId = caseId, FieldId = fieldId }.Create(db);
+            }
+        }
+        catch (Exception ex)
+        {
+            throw new Exception(methodName + " failed", ex);
+        }
+    }
+
+    /// <summary>
+    /// The left-out field ids per case. Only cases with left-out fields are in the result.
+    /// </summary>
+    public async Task<Dictionary<int, HashSet<int>>> CaseExcludedFieldsRead(IReadOnlyCollection<int> caseIds)
+    {
+        string methodName = "SqlController.CaseExcludedFieldsRead";
+        try
+        {
+            await using var db = GetContext();
+            List<int> ids = caseIds.ToList();
+            var rows = await db.CaseExcludedFields.AsNoTracking()
+                .Where(x => ids.Contains(x.CaseId)
+                            && x.WorkflowState != Constants.Constants.WorkflowStates.Removed)
+                .Select(x => new { x.CaseId, x.FieldId })
+                .ToListAsync();
+            return rows.GroupBy(x => x.CaseId)
+                .ToDictionary(g => g.Key, g => g.Select(x => x.FieldId).ToHashSet());
+        }
+        catch (Exception ex)
+        {
+            throw new Exception(methodName + " failed", ex);
+        }
+    }
+
     //TODO
-    private async Task<Element> SubChecks(MicrotingDbContext db, int parentId, Case theCase, Language language)
+    private async Task<Element> SubChecks(MicrotingDbContext db, int parentId, Case theCase, Language language,
+        HashSet<int> excludedFieldIds)
     {
         string methodName = "SqlController.SubChecks";
         try
@@ -1641,8 +1732,12 @@ public class SqlController : LogWriter
                              .Where(x => x.ParentId == checkList.Id).OrderBy(x => x.DisplayIndex)
                              .ToListAsync())
                 {
-                    elementList.Add(await SubChecks(db, subList.Id, theCase, language));
+                    Element subElement = await SubChecks(db, subList.Id, theCase, language, excludedFieldIds);
+                    if (subElement != null) elementList.Add(subElement);
                 }
+
+                // Everything below was left out, so the group has nothing to show.
+                if (excludedFieldIds.Count > 0 && elementList.Count == 0) return null;
 
                 CheckListTranslation checkListTranslation =
                     await db.CheckListTranslations.AsNoTracking().FirstAsync(x =>
@@ -1674,16 +1769,25 @@ public class SqlController : LogWriter
                     .ToListAsync();
                 foreach (Field dbField in dbFields)
                 {
+                    if (excludedFieldIds.Contains(dbField.Id)) continue;
                     FieldType fieldType =
                         await db.FieldTypes.AsNoTracking().FirstAsync(x => x.Id == dbField.FieldTypeId);
                     if (fieldType.Type == "FieldGroup")
                     {
                         List<DataItem> dataItemSubList = new List<DataItem>();
-                        foreach (Field subDbField in await db.Fields.AsNoTracking()
-                                     .Where(x => x.WorkflowState != Constants.Constants.WorkflowStates.Removed)
-                                     .Where(x => x.ParentFieldId == dbField.Id).OrderBy(x => x.DisplayIndex)
-                                     .ToListAsync())
+                        List<Field> groupChildren = await db.Fields.AsNoTracking()
+                            .Where(x => x.WorkflowState != Constants.Constants.WorkflowStates.Removed)
+                            .Where(x => x.ParentFieldId == dbField.Id).OrderBy(x => x.DisplayIndex)
+                            .ToListAsync();
+                        if (excludedFieldIds.Count > 0 && groupChildren.Count > 0
+                                                       && groupChildren.All(x => excludedFieldIds.Contains(x.Id)))
                         {
+                            continue;
+                        }
+
+                        foreach (Field subDbField in groupChildren)
+                        {
+                            if (excludedFieldIds.Contains(subDbField.Id)) continue;
                             FieldType subFieldType =
                                 await db.FieldTypes.AsNoTracking().FirstAsync(x => x.Id == dbField.FieldTypeId);
                             var field = await DbFieldToField(db, subDbField, language);
@@ -1769,6 +1873,9 @@ public class SqlController : LogWriter
                         dataItemList.Add(field);
                     }
                 }
+
+                // A page that had fields but has none left is left out; a page that was empty to begin with stays.
+                if (excludedFieldIds.Count > 0 && dbFields.Count > 0 && dataItemList.Count == 0) return null;
 
                 List<ExtraFieldValue> extraFieldValues =
                     await db.ExtraFieldValues.Where(x =>

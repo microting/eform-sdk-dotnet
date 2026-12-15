@@ -107,6 +107,10 @@ public class Field : PnBase
 
     public string OriginalId { get; set; }
 
+    public Microting.eForm.Infrastructure.Constants.FieldFrequencyUnit? FrequencyUnit { get; set; }
+
+    public int? FrequencyEvery { get; set; }
+
     public virtual FieldType FieldType { get; set; }
 
     public virtual CheckList CheckList { get; set; }
