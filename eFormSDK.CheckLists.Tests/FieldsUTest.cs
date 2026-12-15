@@ -892,4 +892,23 @@ public class FieldsUTest : DbTestFixture
         Assert.That(fieldVersion[2].StopOnSave, Is.EqualTo(field.StopOnSave));
         Assert.That(fieldVersion[2].KeyValuePairList, Is.EqualTo(field.KeyValuePairList));
     }
+
+    [Test]
+    public async Task Field_Update_WithFrequency_WritesUnitAndEveryToFieldVersion()
+    {
+        Field field = new Field { Label = Guid.NewGuid().ToString() };
+        await field.Create(DbContext).ConfigureAwait(false);
+
+        field.FrequencyUnit = FieldFrequencyUnit.Month;
+        field.FrequencyEvery = 3;
+        await field.Update(DbContext).ConfigureAwait(false);
+
+        List<FieldVersion> versions = DbContext.FieldVersions.AsNoTracking()
+            .Where(x => x.FieldId == field.Id).OrderBy(x => x.Version).ToList();
+        Assert.That(versions, Has.Count.EqualTo(2));
+        Assert.That(versions[0].FrequencyUnit, Is.Null);
+        Assert.That(versions[0].FrequencyEvery, Is.Null);
+        Assert.That(versions[1].FrequencyUnit, Is.EqualTo(FieldFrequencyUnit.Month));
+        Assert.That(versions[1].FrequencyEvery, Is.EqualTo(3));
+    }
 }

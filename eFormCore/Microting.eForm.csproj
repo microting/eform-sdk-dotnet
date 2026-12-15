@@ -67,6 +67,7 @@
         <Compile Include="Helpers\TestHelperReturnXML.cs" />
         <Compile Include="Helpers\TestHelpers.cs" />
         <Compile Include="Infrastructure\Constants\Constants.cs" />
+        <Compile Include="Infrastructure\Constants\FieldFrequencyUnit.cs" />
         <Compile Include="Infrastructure\Data\Entities\Answer.cs" />
         <Compile Include="Infrastructure\Data\Entities\AnswerValue.cs" />
         <Compile Include="Infrastructure\Data\Entities\AnswerValueVersion.cs" />
@@ -74,6 +75,8 @@
         <Compile Include="Infrastructure\Data\Entities\BaseEntity.cs" />
         <Compile Include="Infrastructure\Data\Entities\Case.cs" />
         <Compile Include="Infrastructure\Data\Entities\CaseVersion.cs" />
+        <Compile Include="Infrastructure\Data\Entities\CaseExcludedField.cs" />
+        <Compile Include="Infrastructure\Data\Entities\CaseExcludedFieldVersion.cs" />
         <Compile Include="Infrastructure\Data\Entities\CheckList.cs" />
         <Compile Include="Infrastructure\Data\Entities\CheckListTranslation.cs" />
         <Compile Include="Infrastructure\Data\Entities\CheckListSite.cs" />
@@ -289,6 +292,8 @@
         <Compile Include="Migrations\20251120072535_AddingResignedToWorker.Designer.cs" />
         <Compile Include="Migrations\20261010061607_MakeWorkerResignedAtDateNullable.cs" />
         <Compile Include="Migrations\20261010061607_MakeWorkerResignedAtDateNullable.Designer.cs" />
+        <Compile Include="Migrations\20261215064215_AddFieldFrequency.cs" />
+        <Compile Include="Migrations\20261215064215_AddFieldFrequency.Designer.cs" />
         <Compile Include="Migrations\MicrotingDbAnySqlModelSnapshot.cs" />
         <Compile Include="Infrastructure\SqlController.cs" />
         <Compile Include="Services\Subscriber.cs" />

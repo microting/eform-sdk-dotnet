@@ -16,6 +16,13 @@
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
 --
+-- The tables below are created by EnsureCreated() before this script runs; drop them so Migrate() can create them
+--
+
+DROP TABLE IF EXISTS `CaseExcludedFields`;
+DROP TABLE IF EXISTS `CaseExcludedFieldVersions`;
+
+--
 -- Table structure for table `AnswerValueVersions`
 --
 

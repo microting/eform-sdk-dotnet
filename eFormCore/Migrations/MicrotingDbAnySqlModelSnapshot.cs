@@ -355,6 +355,76 @@ namespace Microting.eForm.Migrations
                     b.ToTable("Cases");
                 });
 
+            modelBuilder.Entity("Microting.eForm.Infrastructure.Data.Entities.CaseExcludedField", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CaseId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("FieldId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int?>("Version")
+                        .HasColumnType("int");
+
+                    b.Property<string>("WorkflowState")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CaseId", "FieldId")
+                        .IsUnique();
+
+                    b.ToTable("CaseExcludedFields");
+                });
+
+            modelBuilder.Entity("Microting.eForm.Infrastructure.Data.Entities.CaseExcludedFieldVersion", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CaseExcludedFieldId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CaseId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("FieldId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int?>("Version")
+                        .HasColumnType("int");
+
+                    b.Property<string>("WorkflowState")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CaseExcludedFieldVersions");
+                });
+
             modelBuilder.Entity("Microting.eForm.Infrastructure.Data.Entities.CaseVersion", b =>
                 {
                     b.Property<int>("Id")
@@ -1441,6 +1511,12 @@ namespace Microting.eForm.Migrations
                     b.Property<int?>("FieldTypeId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("FrequencyEvery")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("FrequencyUnit")
+                        .HasColumnType("int");
+
                     b.Property<short?>("GeolocationEnabled")
                         .HasColumnType("smallint");
 
@@ -2003,6 +2079,12 @@ namespace Microting.eForm.Migrations
                         .HasColumnType("int");
 
                     b.Property<int?>("FieldTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("FrequencyEvery")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("FrequencyUnit")
                         .HasColumnType("int");
 
                     b.Property<short?>("GeolocationEnabled")

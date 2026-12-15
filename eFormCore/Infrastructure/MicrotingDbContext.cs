@@ -112,6 +112,8 @@ public class MicrotingDbContext : DbContext
     public virtual DbSet<FieldOptionVersion> FieldOptionVersions { get; set; }
     public virtual DbSet<FieldOptionTranslation> FieldOptionTranslations { get; set; }
     public virtual DbSet<FieldOptionTranslationVersion> FieldOptionTranslationVersions { get; set; }
+    public virtual DbSet<CaseExcludedField> CaseExcludedFields { get; set; }
+    public virtual DbSet<CaseExcludedFieldVersion> CaseExcludedFieldVersions { get; set; }
 
     public virtual DatabaseFacade ContextDatabase
     {
