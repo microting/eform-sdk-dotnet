@@ -48,6 +48,8 @@
         <Compile Include="Dto\SiteNameDto.cs" />
         <Compile Include="Dto\SiteWorkerDto.cs" />
         <Compile Include="Dto\Tag.cs" />
+        <Compile Include="Dto\TeamDto.cs" />
+        <Compile Include="Dto\TeamMemberDto.cs" />
         <Compile Include="Dto\TemplateDto.cs" />
         <Compile Include="Dto\UnitDto.cs" />
         <Compile Include="Dto\WorkerDto.cs" />
@@ -130,6 +132,10 @@
         <Compile Include="Infrastructure\Data\Entities\SiteSurveyConfigurationVersion.cs" />
         <Compile Include="Infrastructure\Data\Entities\SiteTag.cs" />
         <Compile Include="Infrastructure\Data\Entities\SiteTagVersion.cs" />
+        <Compile Include="Infrastructure\Data\Entities\Team.cs" />
+        <Compile Include="Infrastructure\Data\Entities\TeamVersion.cs" />
+        <Compile Include="Infrastructure\Data\Entities\TeamMember.cs" />
+        <Compile Include="Infrastructure\Data\Entities\TeamMemberVersion.cs" />
         <Compile Include="Infrastructure\Data\Entities\SiteVersion.cs" />
         <Compile Include="Infrastructure\Data\Entities\SiteWorker.cs" />
         <Compile Include="Infrastructure\Data\Entities\SiteWorkerVersion.cs" />
@@ -294,6 +300,8 @@
         <Compile Include="Migrations\20261010061607_MakeWorkerResignedAtDateNullable.Designer.cs" />
         <Compile Include="Migrations\20261215064215_AddFieldFrequency.cs" />
         <Compile Include="Migrations\20261215064215_AddFieldFrequency.Designer.cs" />
+        <Compile Include="Migrations\20261225080805_AddTeams.cs" />
+        <Compile Include="Migrations\20261225080805_AddTeams.Designer.cs" />
         <Compile Include="Migrations\MicrotingDbAnySqlModelSnapshot.cs" />
         <Compile Include="Infrastructure\SqlController.cs" />
         <Compile Include="Services\Subscriber.cs" />

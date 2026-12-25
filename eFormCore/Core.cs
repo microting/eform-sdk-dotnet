@@ -3881,6 +3881,155 @@ public class Core : CoreBase
     }
     //
 
+    // teams
+
+    /// <summary>
+    /// Creates a team. Always creates a new team, also when a removed team has the same name.
+    /// </summary>
+    public async Task<int> TeamCreate(string name, string description)
+    {
+        string methodName = "Core.TeamCreate";
+        if (string.IsNullOrEmpty(name)) throw new ArgumentNullException(nameof(name), "Name is not allowed to be null or empty");
+        try
+        {
+            if (!Running()) throw new Exception("Core is not running");
+            return await _sqlController.TeamCreate(name, description).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            Log.LogFail(methodName, "failed", ex);
+            throw new Exception("failed", ex);
+        }
+    }
+
+    /// <summary>
+    /// Reads a team that is not removed; null when there is none.
+    /// </summary>
+    public async Task<TeamDto> TeamRead(int teamId)
+    {
+        string methodName = "Core.TeamRead";
+        try
+        {
+            if (!Running()) throw new Exception("Core is not running");
+            return await _sqlController.TeamRead(teamId).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            Log.LogFail(methodName, "failed", ex);
+            throw new Exception("failed", ex);
+        }
+    }
+
+    /// <summary>
+    /// Reads all teams, by default without the removed ones.
+    /// </summary>
+    public async Task<List<TeamDto>> TeamReadAll(bool includeRemoved = false)
+    {
+        string methodName = "Core.TeamReadAll";
+        try
+        {
+            if (!Running()) throw new Exception("Core is not running");
+            return await _sqlController.TeamReadAll(includeRemoved).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            Log.LogFail(methodName, "failed", ex);
+            throw new Exception("failed", ex);
+        }
+    }
+
+    /// <summary>
+    /// Updates name and description of a team that is not removed. Returns false when there is none.
+    /// </summary>
+    public async Task<bool> TeamUpdate(int teamId, string name, string description)
+    {
+        string methodName = "Core.TeamUpdate";
+        if (string.IsNullOrEmpty(name)) throw new ArgumentNullException(nameof(name), "Name is not allowed to be null or empty");
+        try
+        {
+            if (!Running()) throw new Exception("Core is not running");
+            return await _sqlController.TeamUpdate(teamId, name, description).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            Log.LogFail(methodName, "failed", ex);
+            throw new Exception("failed", ex);
+        }
+    }
+
+    /// <summary>
+    /// Marks a team and its members as removed. Returns false when there is no team that is not removed.
+    /// </summary>
+    public async Task<bool> TeamDelete(int teamId)
+    {
+        string methodName = "Core.TeamDelete";
+        try
+        {
+            if (!Running()) throw new Exception("Core is not running");
+            return await _sqlController.TeamDelete(teamId).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            Log.LogFail(methodName, "failed", ex);
+            throw new Exception("failed", ex);
+        }
+    }
+
+    /// <summary>
+    /// Adds a site to a team and returns the member id; a site that already is a member is not added again.
+    /// </summary>
+    public async Task<int> TeamMemberAdd(int teamId, int siteId)
+    {
+        string methodName = "Core.TeamMemberAdd";
+        try
+        {
+            if (!Running()) throw new Exception("Core is not running");
+            return await _sqlController.TeamMemberAdd(teamId, siteId).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            Log.LogFail(methodName, "failed", ex);
+            throw new Exception("failed", ex);
+        }
+    }
+
+    /// <summary>
+    /// Removes a site from a team. Returns false when the site is not a member.
+    /// </summary>
+    public async Task<bool> TeamMemberRemove(int teamId, int siteId)
+    {
+        string methodName = "Core.TeamMemberRemove";
+        try
+        {
+            if (!Running()) throw new Exception("Core is not running");
+            return await _sqlController.TeamMemberRemove(teamId, siteId).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            Log.LogFail(methodName, "failed", ex);
+            throw new Exception("failed", ex);
+        }
+    }
+
+    /// <summary>
+    /// Reads the members of a team that are not removed.
+    /// </summary>
+    public async Task<List<TeamMemberDto>> TeamMemberRead(int teamId)
+    {
+        string methodName = "Core.TeamMemberRead";
+        try
+        {
+            if (!Running()) throw new Exception("Core is not running");
+            return await _sqlController.TeamMemberRead(teamId).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            Log.LogFail(methodName, "failed", ex);
+            throw new Exception("failed", ex);
+        }
+    }
+    //
+
 
     // speach to text
 
