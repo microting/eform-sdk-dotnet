@@ -9657,6 +9657,234 @@ public class SqlController : LogWriter
     }
     //
 
+    // teams
+
+    /// <summary>
+    /// Creates a team. Always inserts a new row, also when a removed team has the same name.
+    /// </summary>
+    public async Task<int> TeamCreate(string name, string description)
+    {
+        string methodName = "SqlController.TeamCreate";
+        try
+        {
+            await using var db = GetContext();
+            var team = new Team
+            {
+                Name = name,
+                Description = description
+            };
+            await team.Create(db).ConfigureAwait(false);
+            return team.Id;
+        }
+        catch (Exception ex)
+        {
+            throw new Exception(methodName + " failed", ex);
+        }
+    }
+
+    private static IQueryable<Team> ActiveTeam(MicrotingDbContext db, int teamId)
+    {
+        return db.Teams.Where(x => x.Id == teamId && x.WorkflowState != Constants.Constants.WorkflowStates.Removed);
+    }
+
+    /// <summary>
+    /// Reads a team that is not removed; null when there is none.
+    /// </summary>
+    public async Task<TeamDto> TeamRead(int teamId)
+    {
+        string methodName = "SqlController.TeamRead";
+        try
+        {
+            await using var db = GetContext();
+            return await db.Teams
+                .Where(x => x.Id == teamId && x.WorkflowState != Constants.Constants.WorkflowStates.Removed)
+                .Select(x => new TeamDto { Id = x.Id, Name = x.Name, Description = x.Description })
+                .FirstOrDefaultAsync().ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception(methodName + " failed", ex);
+        }
+    }
+
+    /// <summary>
+    /// Reads all teams ordered by id, by default without the removed ones.
+    /// </summary>
+    public async Task<List<TeamDto>> TeamReadAll(bool includeRemoved)
+    {
+        string methodName = "SqlController.TeamReadAll";
+        try
+        {
+            await using var db = GetContext();
+            var query = db.Teams.AsQueryable();
+            if (!includeRemoved)
+            {
+                query = query.Where(x => x.WorkflowState != Constants.Constants.WorkflowStates.Removed);
+            }
+
+            return await query
+                .OrderBy(x => x.Id)
+                .Select(x => new TeamDto { Id = x.Id, Name = x.Name, Description = x.Description })
+                .ToListAsync().ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception(methodName + " failed", ex);
+        }
+    }
+
+    /// <summary>
+    /// Updates name and description of a team that is not removed. Returns false when there is none.
+    /// </summary>
+    public async Task<bool> TeamUpdate(int teamId, string name, string description)
+    {
+        string methodName = "SqlController.TeamUpdate";
+        try
+        {
+            await using var db = GetContext();
+            var team = await ActiveTeam(db, teamId).FirstOrDefaultAsync().ConfigureAwait(false);
+            if (team == null)
+            {
+                return false;
+            }
+
+            team.Name = name;
+            team.Description = description;
+            await team.Update(db).ConfigureAwait(false);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            throw new Exception(methodName + " failed", ex);
+        }
+    }
+
+    /// <summary>
+    /// Marks a team and its members as removed. Returns false when there is no team that is not removed.
+    /// </summary>
+    public async Task<bool> TeamDelete(int teamId)
+    {
+        string methodName = "SqlController.TeamDelete";
+        try
+        {
+            await using var db = GetContext();
+            var team = await ActiveTeam(db, teamId).FirstOrDefaultAsync().ConfigureAwait(false);
+            if (team == null)
+            {
+                return false;
+            }
+
+            var members = await db.TeamMembers.Where(x =>
+                    x.TeamId == teamId && x.WorkflowState != Constants.Constants.WorkflowStates.Removed)
+                .ToListAsync().ConfigureAwait(false);
+            foreach (var member in members)
+            {
+                await member.Delete(db).ConfigureAwait(false);
+            }
+
+            await team.Delete(db).ConfigureAwait(false);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            throw new Exception(methodName + " failed", ex);
+        }
+    }
+
+    /// <summary>
+    /// Adds a site to a team and returns the member id. When the site already is a member, its member id is
+    /// returned and nothing is added.
+    /// </summary>
+    public async Task<int> TeamMemberAdd(int teamId, int siteId)
+    {
+        string methodName = "SqlController.TeamMemberAdd";
+        try
+        {
+            await using var db = GetContext();
+            if (!await ActiveTeam(db, teamId).AnyAsync().ConfigureAwait(false))
+            {
+                throw new ArgumentException($"There is no team with id {teamId}");
+            }
+
+            if (!await db.Sites.AnyAsync(x =>
+                    x.Id == siteId && x.WorkflowState != Constants.Constants.WorkflowStates.Removed)
+                    .ConfigureAwait(false))
+            {
+                throw new ArgumentException($"There is no site with id {siteId}");
+            }
+
+            var existing = await db.TeamMembers.FirstOrDefaultAsync(x =>
+                x.TeamId == teamId && x.SiteId == siteId &&
+                x.WorkflowState != Constants.Constants.WorkflowStates.Removed).ConfigureAwait(false);
+            if (existing != null)
+            {
+                return existing.Id;
+            }
+
+            var member = new TeamMember { TeamId = teamId, SiteId = siteId };
+            await member.Create(db).ConfigureAwait(false);
+            return member.Id;
+        }
+        catch (Exception ex)
+        {
+            throw new Exception(methodName + " failed", ex);
+        }
+    }
+
+    /// <summary>
+    /// Removes a site from a team. Returns false when the site is not a member.
+    /// </summary>
+    public async Task<bool> TeamMemberRemove(int teamId, int siteId)
+    {
+        string methodName = "SqlController.TeamMemberRemove";
+        try
+        {
+            await using var db = GetContext();
+            var members = await db.TeamMembers.Where(x =>
+                    x.TeamId == teamId && x.SiteId == siteId &&
+                    x.WorkflowState != Constants.Constants.WorkflowStates.Removed)
+                .ToListAsync().ConfigureAwait(false);
+            foreach (var member in members)
+            {
+                await member.Delete(db).ConfigureAwait(false);
+            }
+
+            return members.Count > 0;
+        }
+        catch (Exception ex)
+        {
+            throw new Exception(methodName + " failed", ex);
+        }
+    }
+
+    /// <summary>
+    /// Reads the members of a team that are not removed, ordered by member id.
+    /// </summary>
+    public async Task<List<TeamMemberDto>> TeamMemberRead(int teamId)
+    {
+        string methodName = "SqlController.TeamMemberRead";
+        try
+        {
+            await using var db = GetContext();
+            return await db.TeamMembers
+                .Where(x => x.TeamId == teamId && x.WorkflowState != Constants.Constants.WorkflowStates.Removed)
+                .OrderBy(x => x.Id)
+                .Select(x => new TeamMemberDto
+                {
+                    Id = x.Id,
+                    TeamId = x.TeamId,
+                    SiteId = x.SiteId,
+                    SiteName = x.Site.Name
+                })
+                .ToListAsync().ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception(methodName + " failed", ex);
+        }
+    }
+    //
+
     // help methods
 
     /// <summary>

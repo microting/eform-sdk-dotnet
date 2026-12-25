@@ -114,6 +114,10 @@ public class MicrotingDbContext : DbContext
     public virtual DbSet<FieldOptionTranslationVersion> FieldOptionTranslationVersions { get; set; }
     public virtual DbSet<CaseExcludedField> CaseExcludedFields { get; set; }
     public virtual DbSet<CaseExcludedFieldVersion> CaseExcludedFieldVersions { get; set; }
+    public virtual DbSet<Team> Teams { get; set; }
+    public virtual DbSet<TeamVersion> TeamVersions { get; set; }
+    public virtual DbSet<TeamMember> TeamMembers { get; set; }
+    public virtual DbSet<TeamMemberVersion> TeamMemberVersions { get; set; }
 
     public virtual DatabaseFacade ContextDatabase
     {
@@ -137,6 +141,14 @@ public class MicrotingDbContext : DbContext
         });
 
         modelBuilder.Entity<Case>().HasIndex(p => new { p.MicrotingUid, p.MicrotingCheckUid });
+
+        modelBuilder.Entity<TeamMember>(entity =>
+        {
+            entity.HasOne(d => d.Team).WithMany(p => p.TeamMembers).HasForeignKey(d => d.TeamId)
+                .OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne(d => d.Site).WithMany().HasForeignKey(d => d.SiteId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
 
 #pragma warning restore 612, 618
     }

@@ -21,6 +21,10 @@
 
 DROP TABLE IF EXISTS `CaseExcludedFields`;
 DROP TABLE IF EXISTS `CaseExcludedFieldVersions`;
+DROP TABLE IF EXISTS `TeamMembers`;
+DROP TABLE IF EXISTS `TeamMemberVersions`;
+DROP TABLE IF EXISTS `TeamVersions`;
+DROP TABLE IF EXISTS `Teams`;
 
 --
 -- Table structure for table `AnswerValueVersions`
