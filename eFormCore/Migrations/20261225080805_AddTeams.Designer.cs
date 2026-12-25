@@ -4867,13 +4867,13 @@ partial class AddTeams
                 b.HasOne("Microting.eForm.Infrastructure.Data.Entities.Site", "Site")
                     .WithMany()
                     .HasForeignKey("SiteId")
-                    .OnDelete(DeleteBehavior.Cascade)
+                    .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
 
                 b.HasOne("Microting.eForm.Infrastructure.Data.Entities.Team", "Team")
                     .WithMany("TeamMembers")
                     .HasForeignKey("TeamId")
-                    .OnDelete(DeleteBehavior.Cascade)
+                    .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
 
                 b.Navigation("Site");

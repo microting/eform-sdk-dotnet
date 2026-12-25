@@ -100,13 +100,13 @@ public partial class AddTeams : Migration
                     column: x => x.SiteId,
                     principalTable: "Sites",
                     principalColumn: "Id",
-                    onDelete: ReferentialAction.Cascade);
+                    onDelete: ReferentialAction.Restrict);
                 table.ForeignKey(
                     name: "FK_TeamMembers_Teams_TeamId",
                     column: x => x.TeamId,
                     principalTable: "Teams",
                     principalColumn: "Id",
-                    onDelete: ReferentialAction.Cascade);
+                    onDelete: ReferentialAction.Restrict);
             })
             .Annotation("MySql:CharSet", "utf8mb4");
 

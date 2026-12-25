@@ -3923,7 +3923,7 @@ public class Core : CoreBase
     /// <summary>
     /// Reads all teams, by default without the removed ones.
     /// </summary>
-    public async Task<List<TeamDto>> TeamReadAll(bool includeRemoved = false)
+    public async Task<List<TeamDto>> TeamReadAll(bool includeRemoved)
     {
         string methodName = "Core.TeamReadAll";
         try

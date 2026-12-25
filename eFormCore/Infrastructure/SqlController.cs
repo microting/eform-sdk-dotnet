@@ -9668,7 +9668,7 @@ public class SqlController : LogWriter
         try
         {
             await using var db = GetContext();
-            var team = new Data.Entities.Team
+            var team = new Team
             {
                 Name = name,
                 Description = description
@@ -9680,6 +9680,11 @@ public class SqlController : LogWriter
         {
             throw new Exception(methodName + " failed", ex);
         }
+    }
+
+    private static IQueryable<Team> ActiveTeam(MicrotingDbContext db, int teamId)
+    {
+        return db.Teams.Where(x => x.Id == teamId && x.WorkflowState != Constants.Constants.WorkflowStates.Removed);
     }
 
     /// <summary>
@@ -9737,8 +9742,7 @@ public class SqlController : LogWriter
         try
         {
             await using var db = GetContext();
-            var team = await db.Teams.FirstOrDefaultAsync(x =>
-                x.Id == teamId && x.WorkflowState != Constants.Constants.WorkflowStates.Removed).ConfigureAwait(false);
+            var team = await ActiveTeam(db, teamId).FirstOrDefaultAsync().ConfigureAwait(false);
             if (team == null)
             {
                 return false;
@@ -9764,8 +9768,7 @@ public class SqlController : LogWriter
         try
         {
             await using var db = GetContext();
-            var team = await db.Teams.FirstOrDefaultAsync(x =>
-                x.Id == teamId && x.WorkflowState != Constants.Constants.WorkflowStates.Removed).ConfigureAwait(false);
+            var team = await ActiveTeam(db, teamId).FirstOrDefaultAsync().ConfigureAwait(false);
             if (team == null)
             {
                 return false;
@@ -9798,9 +9801,7 @@ public class SqlController : LogWriter
         try
         {
             await using var db = GetContext();
-            if (!await db.Teams.AnyAsync(x =>
-                    x.Id == teamId && x.WorkflowState != Constants.Constants.WorkflowStates.Removed)
-                    .ConfigureAwait(false))
+            if (!await ActiveTeam(db, teamId).AnyAsync().ConfigureAwait(false))
             {
                 throw new ArgumentException($"There is no team with id {teamId}");
             }

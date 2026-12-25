@@ -67,7 +67,7 @@ public class CoreTestTeam : DbTestFixture
         int teamId = await sut.TeamCreate("Team A", "Desc");
         int memberId = await sut.TeamMemberAdd(teamId, site.Id);
         Assert.That((await sut.TeamRead(teamId)).Name, Is.EqualTo("Team A"));
-        Assert.That((await sut.TeamReadAll()).Select(x => x.Id), Is.EqualTo(new[] { teamId }));
+        Assert.That((await sut.TeamReadAll(false)).Select(x => x.Id), Is.EqualTo(new[] { teamId }));
         Assert.That((await sut.TeamMemberRead(teamId)).Single().Id, Is.EqualTo(memberId));
 
         Assert.That(await sut.TeamUpdate(teamId, "Team B", null), Is.True);
