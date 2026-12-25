@@ -911,4 +911,25 @@ public class FieldsUTest : DbTestFixture
         Assert.That(versions[1].FrequencyUnit, Is.EqualTo(FieldFrequencyUnit.Month));
         Assert.That(versions[1].FrequencyEvery, Is.EqualTo(3));
     }
+
+    [Test]
+    public async Task Field_Update_WithDayFrequency_StoresUnitFour()
+    {
+        Field field = new Field { Label = Guid.NewGuid().ToString() };
+        await field.Create(DbContext).ConfigureAwait(false);
+
+        field.FrequencyUnit = FieldFrequencyUnit.Day;
+        field.FrequencyEvery = 2;
+        await field.Update(DbContext).ConfigureAwait(false);
+
+        Field stored = DbContext.Fields.AsNoTracking().Single(x => x.Id == field.Id);
+        // The stored value is what plugins and older readers see: Day must be 4.
+        Assert.That((int?)stored.FrequencyUnit, Is.EqualTo(4));
+        Assert.That(stored.FrequencyEvery, Is.EqualTo(2));
+
+        List<FieldVersion> versions = DbContext.FieldVersions.AsNoTracking()
+            .Where(x => x.FieldId == field.Id).OrderBy(x => x.Version).ToList();
+        Assert.That(versions, Has.Count.EqualTo(2));
+        Assert.That(versions[1].FrequencyUnit, Is.EqualTo(FieldFrequencyUnit.Day));
+    }
 }

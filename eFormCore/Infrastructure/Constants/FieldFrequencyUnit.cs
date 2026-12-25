@@ -32,5 +32,6 @@ public enum FieldFrequencyUnit
 {
     Week = 1,
     Month = 2,
-    Never = 3
+    Never = 3,
+    Day = 4
 }
