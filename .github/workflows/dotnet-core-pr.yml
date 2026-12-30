@@ -32,6 +32,11 @@ jobs:
         dotnet-version: 11.0.x
     - name: Install dependencies
       run: dotnet restore
+    - name: Check licences
+      if: matrix.test == 'unit-tests-base'
+      run: |
+        python3 .github/scripts/check_license.py
+        python3 .github/scripts/check_license.py --deps
     - name: Build
       run: dotnet build --configuration Release --no-restore
     - name: ${{matrix.test}}
