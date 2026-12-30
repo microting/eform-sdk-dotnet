@@ -28,6 +28,11 @@ jobs:
         dotnet-version: 11.0.x
     - name: Install dependencies
       run: dotnet restore
+    - name: Check licences
+      if: matrix.test == 'unit-tests-base'
+      run: |
+        python3 .github/scripts/check_license.py
+        python3 .github/scripts/check_license.py --deps
     - name: Get the version
       id: get_version
       run: echo "VERSION=$(echo $GITHUB_REF | cut -d / -f 3 | cut -d 'v' -f 2)" >> $GITHUB_OUTPUT
